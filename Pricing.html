@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - PayEase</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <style>
+        /* Shared Custom CSS (Matches the PayEase Template) */
+        :root {
+            --primary-purple: #7a5cf0;
+            --primary-hover: #5d41cc;
+            --text-dark: #1e1e2d;
+            --text-muted: #7a7a9d;
+            --bg-light: #fbfbfe;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        body,
+        html {
+            overflow-x: clip;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* === Header Styling === */
+
+        .premium-navbar {
+            background-color: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            margin-right: 8px;
+        }
+
+        .logo-green {
+            width: 18px;
+            height: 28px;
+            background-color: #8be2bc;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .logo-purple {
+            width: 28px;
+            height: 28px;
+            background-color: #7a5af8;
+            border-radius: 50%;
+            position: absolute;
+            left: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #111827;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #6b7280;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 0.75rem;
+            padding-bottom: 0.25rem;
+            position: relative;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #111827;
+        }
+
+        nav .active {
+            color: #7a5af8 !important;
+        }
+
+        .btn-login,
+        .btn-singup {
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .btn-login {
+            border: 1px solid #7a5af8;
+            color: #111827;
+            font-family: "Onest", sans-serif;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 4px 8px 2px #7a5af8;
+            color: #7a5af8 !important;
+        }
+
+        .btn {
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.5s ease-in-out !important;
+            background-color: #7a5af8;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0px 4px 8px 2px #7a5af8;
+            background-color: white !important;
+            color: #6a49eb !important;
+
+        }
+
+        .parple {
+            background-color: #7a5af8;
+        }
+
+        /* === End Header === */
+
+        /* Premium Breadcrumb Styling */
+        .premium-breadcrumb-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        .premium-breadcrumb {
+            background: #ffffff;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            /* Pill shape matching your buttons */
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            border: 1px solid rgba(122, 92, 240, 0.1);
+        }
+
+        .premium-breadcrumb .breadcrumb-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .premium-breadcrumb .breadcrumb-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .premium-breadcrumb .breadcrumb-item a:hover {
+            color: var(--primary-purple);
+        }
+
+        .premium-breadcrumb .breadcrumb-item.active {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Custom FontAwesome Separator */
+        .premium-breadcrumb .breadcrumb-item+.breadcrumb-item::before {
+            content: "\f054";
+            /* FontAwesome Chevron Right */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.65rem;
+            color: #c5c5d3;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Section Titles */
+        .section-label {
+            color: var(--text-dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-label::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background-color: var(--primary-purple);
+        }
+
+        .section-title {
+            color: var(--primary-purple);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hero Section */
+        .pricing-hero {
+            padding:5rem 0 3rem;
+            background: radial-gradient(circle at top right, rgba(122, 92, 240, 0.05) 0%, transparent 40%);
+        }
+
+        .billing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-purple);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .discount-badge {
+            background-color: rgba(122, 92, 240, 0.1);
+            color: var(--primary-purple);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            transition: 0.3s;
+            position: relative;
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 15px 40px rgba(122, 92, 240, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary-purple);
+            box-shadow: 0 15px 40px rgba(122, 92, 240, 0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-purple);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: baseline;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .feature-list i {
+            color: var(--primary-purple);
+            font-size: 1.1rem;
+        }
+
+        .feature-list i.disabled {
+            color: #ccc;
+        }
+
+        .feature-list li.disabled {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        /* Accordion (FAQ) */
+        .accordion-item {
+            border: 1px solid #eee;
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 1.2rem 1.5rem;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(122, 92, 240, 0.05);
+            color: var(--primary-purple);
+        }
+
+        .accordion-body {
+            color: var(--text-muted);
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* === footer  === */
+        .payease-footer {
+            background-color: #ffffff;
+            border-top: 1px solid rgba(108, 93, 211, 0.08);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #808191;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: #6c5dd3;
+            transform: translateX(6px);
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(108, 93, 211, 0.06);
+            color: #6c5dd3;
+            text-decoration: none;
+            margin-right: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #6c5dd3;
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(108, 93, 211, 0.25);
+        }
+
+        .custom-input {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            background-color: #fcfcfd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02) inset;
+            transition: border-color 0.3s ease;
+        }
+
+        .custom-input:focus {
+            box-shadow: none;
+            border-color: #6c5dd3;
+            outline: none;
+        }
+
+        .subscribe-btn {
+            background-color: #6c5dd3;
+            border-color: #6c5dd3;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #5548b8;
+            border-color: #5548b8;
+            box-shadow: 0 6px 15px rgba(108, 93, 211, 0.3);
+        }
+
+        .bottom-links a:hover {
+            color: #6c5dd3 !important;
+        }
+
+        footer .active {
+            color: #6c5dd3;
+            font-weight: 600;
+            border-bottom: solid 1px #5d41cc;
+        }
+
+        /* === End footer === */
+
+
+
+
+        /* =========================================
+           Header mobile view Responsive
+           ========================================= */
+        @media (max-width: 991px) {
+
+            .floating-collapse {
+                position: absolute;
+                top: 100%;
+                left: 5%;
+                width: 90%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                border-radius: 24px;
+                box-shadow: 0 20px 40px rgba(17, 24, 39, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                padding: 0;
+                z-index: 999;
+                transform: translateY(-10px) scale(0.98);
+                opacity: 0;
+                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+                display: block !important;
+                visibility: hidden;
+            }
+
+            .floating-collapse.show {
+                transform: translateY(10px) scale(1);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .floating-menu-inner {
+                padding: 1.5rem;
+            }
+
+            .navbar-nav .nav-link {
+                font-size: 1.05rem;
+                padding: 12px 20px;
+                margin: 4px 0;
+                border-radius: 12px;
+            }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                background-color: #f5f3ff;
+                color: #7a5af8;
+                font-weight: 600;
+            }
+
+            .btn-login,
+            .btn-signup {
+                padding: 0.8rem 1.5rem;
+                border-radius: 16px;
+            }
+
+            .navbar-toggler {
+                background-color: #7a5af8;
+                color: white !important;
+                border: none;
+            }
+        }
+
+
+
+        @media (min-width: 992px) {
+
+            .navbar-nav .nav-link.active {
+                color: #111827;
+                font-weight: 600;
+            }
+
+            .navbar-nav .nav-link.active::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 20px;
+                height: 2px;
+                background-color: #7a5af8;
+                border-radius: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg premium-navbar position-relative z-3">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center" href="./index.html">
+                    <div class="logo-icon">
+                        <div class="logo-green"></div>
+                        <div class="logo-purple"></div>
+                    </div>
+                    <span class="logo-text ms-3">PayEase</span>
+                </a>
+
+                <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#floatingMenu" aria-controls="floatingMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 7H20M4 12H20M4 17H20" stroke="#111827" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+                <div class="collapse navbar-collapse floating-collapse" id="floatingMenu">
+                    <div class="floating-menu-inner w-100 d-lg-flex align-items-lg-center">
+
+                        <ul class="navbar-nav mx-auto mb-3 mb-lg-0 text-center">
+                            <li class="nav-item">
+                                <a class="nav-link " aria-current="page" href="./index.html">Home</a>
+                            </li>
+                            <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="./Pricing.html">Pricing</a></li>
+                            <li class="nav-item"><a class="nav-link " href="./blog.html">Blog</a></li>
+                            <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+                        </ul>
+
+                        <!-- Right Action Buttons -->
+                        <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mt-3 mt-lg-0 pb-3 pb-lg-0">
+                            <a href="./login.html" class="btn btn-login  w-lg-auto">Log in</a>
+                            <a href="./sign-up.html" class="btn parple text-white btn-login  w-lg-auto">Sign up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- End Header -->
+
+    <!-- Premium Breadcrumb -->
+    <nav aria-label="breadcrumb" class="premium-breadcrumb-wrapper text-center d-flex justify-content-center mt-5" data-aos="fade-up" data-aos-delay="200">
+        <ol class="breadcrumb premium-breadcrumb shadow-sm">
+            <li class="breadcrumb-item">
+                <a href="index.html"><i class="fa-solid fa-house-chimney me-1"></i> Home</a>
+            </li>
+          
+            <li class="breadcrumb-item active" aria-current="page">Pricing</li>
+        </ol>
+    </nav>
+
+    <!-- Pricing Hero Section -->
+    <section class="pricing-hero text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <span class="section-label ms-4"  data-aos="slide-right" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">Plans</span>
+                    <h1 class="section-title"  data-aos="slide-left" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">Simple, transparent pricing</h1>
+                    <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">No hidden fees, no surprises. Choose the plan that best fits your financial
+                        needs and scale as you grow.</p>
+                </div>
+            </div>
+
+            <!-- Billing Toggle -->
+            <div class="billing-toggle" data-aos="fade-up" data-aos-delay="200">
+                <span id="monthly-label" style="color: var(--primary-purple);">Monthly</span>
+                <label class="switch">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="slider"></span>
+                </label>
+                <span id="annual-label">Annually <span class="discount-badge">Save 20%</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards Section -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+
+                <!-- Basic Plan -->
+                <div class="col-lg-4 col-md-6"  data-aos="slide-right" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                    <div class="pricing-card">
+                        <h4 class="fw-bold mb-2">Basic</h4>
+                        <p>Perfect for individuals just getting started with digital payments.</p>
+                        <div class="price-amount mt-4 mb-3">
+                            <span class="price-currency">$</span>
+                            <span class="price-value" data-monthly="0" data-annual="0">0</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-pill w-100 d-block text-center mt-4">Get Started</a>
+
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-circle-check"></i> 1 Bank Account Linked</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Standard Withdrawals (2-3 days)</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Basic Customer Support</li>
+                            <li class="disabled"><i class="fa-solid fa-circle-xmark disabled"></i> Currency Conversion
+                            </li>
+                            <li class="disabled"><i class="fa-solid fa-circle-xmark disabled"></i> Profitable
+                                Investments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pro Plan (Highlighted) -->
+                <div class="col-lg-4 col-md-6"  data-aos="slide-up" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                    <div class="pricing-card popular py-5">
+                        <div class="popular-badge">Most Popular</div>
+                        <h4 class="fw-bold mb-2">Premium</h4>
+                        <p>Ideal for freelancers and active users who need faster processing.</p>
+                        <div class="price-amount mt-4 mb-3">
+                            <span class="price-currency">$</span>
+                            <span class="price-value" data-monthly="12" data-annual="9">12</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                        <a href="#" class="btn btn-primary-pill w-100 d-block text-center mt-4">Upgrade to Premium</a>
+
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Up to 5 Bank Accounts</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Quick Withdrawals (Instant)</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Priority 24/7 Support</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Fee-free Currency Conversion</li>
+                            <li class="disabled"><i class="fa-solid fa-circle-xmark disabled"></i> Dedicated Account
+                                Manager</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="col-lg-4 col-md-6"  data-aos="slide-left" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                    <div class="pricing-card">
+                        <h4 class="fw-bold mb-2">Business</h4>
+                        <p>For growing businesses that need comprehensive financial tools.</p>
+                        <div class="price-amount mt-4 mb-3">
+                            <span class="price-currency">$</span>
+                            <span class="price-value" data-monthly="49" data-annual="39">49</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                        <a href="#" class="btn btn-outline-pill w-100 d-block text-center mt-4">Contact Sales</a>
+
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Unlimited Bank Accounts</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Advanced Analytics Dashboard</li>
+                            <li><i class="fa-solid fa-circle-check"></i> API Access & Integrations</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Profitable Investment Access</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Dedicated Account Manager</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5" style="background-color: var(--bg-light);">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-5">
+                    <span class="section-label ms-4"  data-aos="slide-right" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">FAQ</span>
+                    <h2 class="section-title"  data-aos="slide-left" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">Frequently asked questions</h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="pricingFAQ">
+                        <div class="accordion-item"  data-aos="slide-right" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    Can I change my plan later?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    Yes, absolutely. You can upgrade or downgrade your plan at any time from your
+                                    account settings. If you upgrade, the prorated difference will be applied to your
+                                    next billing cycle.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item"  data-aos="slide-left" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    Are there any hidden fees for transactions?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    We pride ourselves on transparency. The monthly fee covers platform access. Standard
+                                    withdrawal fees may apply based on your region, but you will always see the exact
+                                    fee before confirming a transaction.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item"  data-aos="slide-right" data-aos-easing="ease-out-quart" data-aos-duration="1000" data-aos-delay="150">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    What payment methods do you accept?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    We accept all major credit and debit cards (Visa, Mastercard, Amex), as well as
+                                    direct bank transfers via our partners (PayPal, HSBC, Payoneer, Citibank).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="payease-footer pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6 pe-lg-5">
+                    <div class="footer-logo mb-3 d-flex align-items-center">
+
+                        <a class="navbar-brand d-flex align-items-center" href="./index.html">
+                            <div class="logo-icon">
+                                <div class="logo-green"></div>
+                                <div class="logo-purple"></div>
+                            </div>
+                            <span class="logo-text ms-3">PayEase</span>
+                        </a>
+
+
+                    </div>
+                    <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+                        Our platform offers lightning-fast cross-border payments securely and reliably for your
+                        business, guaranteeing peace of mind.
+                    </p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Column 1 -->
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h4 class="fw-bold mb-3" style="color: #2b2b36;">Company</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="./index.html">Home</a></li> 
+                        <li><a href="./about.html">About Us</a></li> 
+                        <li><a href="./Careers.html" >Careers</a></li>
+                        <li><a href="./blog.html">Blog</a></li>
+                        <li><a href="./Pricing.html" class="active">Pricing</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Column 2 -->
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h4 class="fw-bold mb-3" style="color: #2b2b36;">Support</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Legal</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Column -->
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="fw-bold mb-3" style="color: #2b2b36;">Newsletter</h4>
+                    <p class="text-muted" style="font-size: 0.9rem;">Subscribe to get the latest news and updates.</p>
+                    <form class="position-relative newsletter-form mt-3">
+                        <input type="email" class="form-control rounded-pill pe-5 py-2 custom-input"
+                            placeholder="Your email address">
+                        <button
+                            class="btn btn-primary rounded-pill position-absolute top-0 end-0 h-100 px-4 subscribe-btn"
+                            type="button">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="mt-5 mb-4 border-light">
+
+            <!-- Copyright -->
+            <div class="row">
+                <div class="col-12 text-center text-md-start d-md-flex justify-content-between align-items-center">
+                    <p class="text-muted mb-0" style="font-size: 0.85rem;">&copy; 2026 PayEase. All rights reserved.</p>
+                    <div class="bottom-links mt-2 mt-md-0">
+                        <a href="#" class="text-muted me-3"
+                            style="font-size: 0.85rem; text-decoration: none;">Security</a>
+                        <a href="#" class="text-muted" style="font-size: 0.85rem; text-decoration: none;">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End  footer -->
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script>
+        // Sticky Navbar styling on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = "10px 0";
+            } else {
+                navbar.style.padding = "1.5rem 0";
+            }
+        });
+
+        // Billing Toggle Logic (Monthly vs Annually)
+        const billingToggle = document.getElementById('billingToggle');
+        const priceValues = document.querySelectorAll('.price-value');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const annualLabel = document.getElementById('annual-label');
+
+        billingToggle.addEventListener('change', function () {
+            if (this.checked) {
+                // Annual selected
+                annualLabel.style.color = 'var(--primary-purple)';
+                monthlyLabel.style.color = 'var(--text-dark)';
+
+                priceValues.forEach(price => {
+                    price.innerText = price.getAttribute('data-annual');
+                });
+            } else {
+                // Monthly selected
+                monthlyLabel.style.color = 'var(--primary-purple)';
+                annualLabel.style.color = 'var(--text-dark)';
+
+                priceValues.forEach(price => {
+                    price.innerText = price.getAttribute('data-monthly');
+                });
+            }
+        });
+
+
+        // -- animation --//
+
+        AOS.init({
+            duration: 1000,
+            once: false,
+            offset: 50,
+            easing: 'ease-in-out-back'
+        });
+
+        // --  End animation -- //
+    </script>
+</body>
+
+</html>

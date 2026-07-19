@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - PayEase</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --primary-purple: #7a5cf0;
+            --primary-hover: #5d41cc;
+            --text-dark: #1e1e2d;
+            --text-muted: #7a7a9d;
+            --bg-light: #fbfbfe;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background: #ffffff radial-gradient(circle at top right, rgba(122, 92, 240, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Login Container & Card */
+        .login-wrapper {
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f5;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            margin-right: 8px;
+        }
+
+        .logo-green {
+            width: 18px;
+            height: 28px;
+            background-color: #8be2bc;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .logo-purple {
+            width: 28px;
+            height: 28px;
+            background-color: #7a5af8;
+            border-radius: 50%;
+            position: absolute;
+            left: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #111827;
+            letter-spacing: -0.5px;
+        }
+
+
+        /* Buttons */
+        .btn-primary-pill {
+            background-color: var(--primary-purple);
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.8rem 1.8rem;
+            font-weight: 500;
+            border: none;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary-pill:hover {
+            background-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-social {
+            border: 1px solid #e1e1e1;
+            background: #fff;
+            color: var(--text-dark);
+            border-radius: 50px;
+            padding: 0.7rem;
+            font-weight: 500;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+
+        .btn-social:hover {
+            background: var(--bg-light);
+            border-color: #d1d1d1;
+        }
+
+        .btn-social img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Form Controls */
+        .form-control {
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #e1e1e1;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 0.25rem rgba(122, 92, 240, 0.15);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Checkbox & Links */
+        .form-check-input:checked {
+            background-color: var(--primary-purple);
+            border-color: var(--primary-purple);
+        }
+
+        .auth-link {
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .auth-link:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: .5em;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: .5em;
+        }
+
+        /* Back to home */
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-purple);
+        }
+
+        @media (max-width: 768px) {
+          
+
+            .login-card {
+                padding: 2rem;
+            }
+            .login-wrapper{
+                margin-top: 60px    ;
+            }
+        }
+
+        .btn {
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.5s ease-in-out !important;
+            background-color: #7a5af8;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0px 4px 8px 2px #7a5af8;
+            background-color: white !important;
+            color: #6a49eb !important;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Optional Back Link -->
+    <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="login-wrapper"  data-aos="fade-up" data-aos-delay="200">
+        <div class="login-card">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center justify-content-center" href="#">
+                <div class="logo-icon">
+                    <div class="logo-green"></div>
+                    <div class="logo-purple"></div>
+                </div>
+                <span class="logo-text ms-3">PayEase</span>
+            </a>
+
+            <!-- Heading -->
+            <div class="text-center mb-4 mt-4">
+                <h4 class="fw-bold mb-1">Welcome back</h4>
+                <p class="mb-0 small">Please enter your details to sign in.</p>
+            </div>
+
+            <!-- Social Login -->
+            <a href="#" class="btn-social">
+                <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google Logo">
+                Log in with Google
+            </a>
+
+            <div class="divider">OR</div>
+
+            <!-- Login Form -->
+            <form action="#" method="POST">
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+                        <label class="form-check-label small" style="color: var(--text-muted);" for="rememberMe">
+                            Remember me
+                        </label>
+                    </div>
+                    <a href="#" class="auth-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary-pill">Log In</button>
+
+            </form>
+
+            <div class="text-center mt-4 pt-2">
+                <p class="small mb-0">Don't have an account? <a href="#" class="auth-link ms-1">Sign up</a></p>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // -- animation --//
+
+        AOS.init({
+            duration: 1000,
+            once: false,
+            offset: 50,
+            easing: 'ease-in-out-back'
+        });
+
+        // --  End animation -- //
+    </script>
+</body>
+
+</html>
